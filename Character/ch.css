@@ -73,3 +73,25 @@ a{text-decoration: none;}
 .img_text{overflow-wrap: break-word; background-color: rgba(234, 246, 253, 0.26);border-radius: 10px;max-height: min-content}
 .a{padding-top: 10px;}
 .a img {max-height:300px;  object-fit: cover;object-position:top; }
+
+#axa {
+  background-color: #eaf6fd;
+  color: #eaf6fd;
+}
+
+#axa a {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #eee;
+  border-radius: 3px;
+  color: transparent; /* 按鈕內文字平時隱藏 */
+  text-decoration: none;
+}
+
+#axa:hover {
+  color: #000000; /* 整段文字顯示 */
+}
+
+#axa:hover a {
+  color: #000000; /* 按鈕文字跟著顯示 */
+}
