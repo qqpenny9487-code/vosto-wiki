@@ -139,7 +139,8 @@ a{text-decoration: none;}
 .aa li:hover .bb {display: block;}
 .b{padding:1px 20px;margin: 10px;}
 
-.images img {width: 500px;}
+.images img {width: 100%; max-width: 500px; height: auto;}
+.img_text {max-width: 100%;}
 .images {display: flex;flex-wrap: wrap;gap: 30px;}
 .img_text{overflow-wrap: break-word; background-color: rgba(234, 246, 253, 0.26);border-radius: 10px;max-height: min-content;height: auto}
 .a{padding-top: 10px;}
