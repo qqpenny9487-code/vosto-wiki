@@ -95,3 +95,97 @@ a{text-decoration: none;}
 #axa:hover a {
   color: #000000; /* 按鈕文字跟著顯示 */
 }
+
+
+
+
+
+
+/* ===== 人物關係圖（淺色方格版）：所有名稱都以 .rm / rm- 開頭，只會影響 <main> 裡的關係圖 ===== */
+.rm {
+  /* 線條與標籤的顏色：在 JS 的關係裡寫 color: "blue" 就會用到這裡。想改色改這裡 */
+  --blue: #1E88E5; --green: #3A8F1E; --pink: #E8506B; --orange: #E8730C; --purple: #8E5CD9; --gray: #8A929C;
+  --avatar: #BFE0E6; --avatar-warm: #F3DDB0; --avatar-ink: #5E6B75;
+
+  position: relative;
+  clear: both;
+  margin: 12px 0 18px;
+  padding: 8px 8px 16px;
+  border: 1px solid #d4dae1;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #2E3440;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background:
+    linear-gradient(#E3E7EC 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, #E3E7EC 1px, transparent 1px) 0 0 / 40px 40px,
+    #fff;
+}
+.rm *, .rm *::before, .rm *::after { box-sizing: border-box; }
+.rm-svg { display: block; width: 100%; height: auto; }
+
+/* 連線與線上的彩色標籤 */
+.rm-line { fill: none; stroke-width: 4; stroke-linecap: round; }
+.rm-hit { fill: none; stroke: transparent; stroke-width: 24; cursor: pointer; }
+.rm-pill { cursor: pointer; outline: none; }
+.rm-pill rect { fill: var(--c); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .15)); }
+.rm-pill text { font-size: 14px; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+
+/* 人物：淺藍圓頭像 + 白色名牌 */
+.rm-person { cursor: pointer; outline: none; }
+.rm-body { transform-box: fill-box; transform-origin: center; transition: transform .25s; }
+.rm-person:hover .rm-body, .rm-person:focus-visible .rm-body { transform: scale(1.06); }
+.rm-av { fill: var(--avatar); }
+.rm-warm .rm-av { fill: var(--avatar-warm); }
+.rm-ring { fill: none; stroke: #fff; stroke-width: 6; filter: drop-shadow(0 4px 6px rgba(40, 50, 70, .15)); }
+.rm-selring { fill: none; stroke: var(--blue); stroke-width: 5; opacity: 0; }
+.rm-sel .rm-selring { opacity: 1; }
+.rm-ch { fill: var(--avatar-ink); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.rm-nametag rect { fill: #fff; filter: drop-shadow(0 2px 4px rgba(40, 50, 70, .15)); }
+.rm-nametag text { font-size: 15px; font-weight: 700; fill: #2E3440; text-anchor: middle; dominant-baseline: central; }
+
+/* 點擊後的高亮：沒被選到的變淡 */
+.rm-line, .rm-pill, .rm-person { transition: opacity .2s, stroke-width .2s; }
+.rm-focus .rm-line:not(.rm-hi) { opacity: .08; }
+.rm-focus .rm-pill:not(.rm-hi) { opacity: .12; }
+.rm-focus .rm-person:not(.rm-hi) { opacity: .25; }
+.rm-line.rm-hi { stroke-width: 7; filter: drop-shadow(0 0 6px currentColor); }
+.rm-pill.rm-hi rect { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 0 7px var(--c)); }
+
+/* 對話框 */
+.rm-box {
+  position: relative;
+  margin: 28px 14px 0;
+  min-height: 140px;
+  padding: 28px 30px 18px;
+  background: rgba(255, 255, 255, .96);
+  border: 2px solid var(--c, var(--blue));
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(40, 50, 70, .15);
+}
+.rm-plate {
+  position: absolute;
+  top: -20px;
+  left: 26px;
+  padding: 5px 24px;
+  border-radius: 10px;
+  background: var(--c, var(--blue));
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .15);
+  transition: background .3s;
+}
+.rm-plate:empty { display: none; }
+.rm-text {
+  min-height: 3.7em;
+  font: 400 clamp(15px, 2.4vw, 19px) / 1.85 "Noto Serif TC", "Source Han Serif TC", PMingLiU, serif;
+  white-space: pre-line;
+}
+.rm-rels { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.rm-rels li { margin: 0; padding: 4px 12px; border-radius: 99px; background: var(--c); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rm *, .rm *::before, .rm *::after { animation: none !important; transition: none !important; }
+}
